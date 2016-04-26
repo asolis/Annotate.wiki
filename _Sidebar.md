@@ -1,2 +1,6 @@
-Home
-Quick Start
+1. [Home](https://github.com/asolis/Annotate/wiki)
+2. [Quick Start](https://github.com/asolis/Annotate/wiki/Quick-Start)
+3. [Type of Annotations](https://github.com/asolis/Annotate/wiki/Type-of-Annotations)
+4. [Command Line Options](https://github.com/asolis/Annotate/wiki/Command-Line-Options)
+5. [GUI Help](https://github.com/asolis/Annotate/wiki/GUI-Help)
+6. [Output File format](https://github.com/asolis/Annotate/wiki/Output-File-Format)
