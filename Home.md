@@ -2,13 +2,13 @@ Welcome to the Annotate wiki!
 
 
 Annotate is a OpenCV, C++ tool for the creation of ground-truth files using polygonal annotations. 
-Annotate allows you to create a single or multiple annotations per frame in a sequence. 
-Annotate provides next frame predictions for the location of the current selected annotations by using our tracking algorithm [sKCF]().
+Annotate allows you to create a single or multiple annotations per frame. 
+Also, it provides predictions for the location of the current annotations in the next frame by using our tracking algorithm [sKCF](https://github.com/asolis/vivaTracker).
 
-Annotate creates two executables files: **annotate** and **extract**.   
+Annotate create two tools: **annotate** and **extract**.   
 
-1. **annotate** allows the user to create annotations for a sequence
-2. **extract** process, displays and extracts the annotations to a folder.  
+1. **annotate** allows the user to create annotations for a sequence.
+2. **extract** process, displays and extracts the annotations.  
 
 For more details and usage please refer to this wiki pages. 
 
