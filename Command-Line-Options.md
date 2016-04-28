@@ -1,10 +1,13 @@
-**Name:**
+**Name:**   
+
        annotate  -- create ground-truth files with polygon annotations
 
-**Synopsis:**
+**Synopsis:**   
+
        annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-o] sequence
 
-**Description:**
+**Description:**   
+
        Annotate is a tool to create ground-truth file annotations for a sequence. A sequence could be a video file or a set of images. The Annotate tool provides next frame prediction of the current selected target using our [sKCF]() tracking solution. 
 
 The following options are available:
