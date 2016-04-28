@@ -1,6 +1,6 @@
 Annotate's output is defined as a list of 2D points (i.e, Xi, Yi) to allow for any polygon representation. The annotations are stored in a text file with the format:
 ```
-frameN: X_1, Y1, X2, Y2, ... , Xn, Yn
+frameN: X1, Y1, X2, Y2, ... , Xn, Yn
 ```
 where Xi and Yi are the coordinates of corner i of the polygon in frame N, the N-th row in the text file. 
 In case of multiple annotations in a single frame a '|' character will be use as separator:
