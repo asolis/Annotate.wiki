@@ -7,8 +7,8 @@ Also, it provides predictions for the location of the current annotations in the
 
 Annotate contains two tools: **annotate** and **extract**.   
 
-1. **annotate** allows the user to create annotations for a sequence.
-2. **extract** process, displays and extracts the annotations.  
+1. **annotate**: allows the user to create annotations for a sequence.
+2. **extract**: process, displays and extracts the annotations.  
 
 For more details and usage please refer to this wiki pages. 
 
