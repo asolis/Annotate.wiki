@@ -1,4 +1,4 @@
-### The annotate tool
+###annotate
 **Name:**   
 
        annotate  -- create ground-truth files with polygon annotations
@@ -39,7 +39,7 @@ The following options are available:
 
 
 
-### The extract tool
+###extract
 
 **Name:**   
 
