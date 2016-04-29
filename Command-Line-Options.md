@@ -43,7 +43,7 @@ The following options are available:
 
 **Name:**   
 
-       extract  -- extract polygon annotations from a sequence by creating independent files.
+       extract  -- extract polygon annotations from a sequence.
 
 **Synopsis:**   
 
