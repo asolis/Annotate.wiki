@@ -6,4 +6,4 @@
     * [extract tool](https://github.com/asolis/Annotate/wiki/Command-Line-Options#extract)
 5. [GUI Help](https://github.com/asolis/Annotate/wiki/GUI-Help)
 6. [Output File format](https://github.com/asolis/Annotate/wiki/Output-File-Format)
-7. [Contributors]()
+7. [Contributors](https://github.com/asolis/Annotate/wiki/Contributors)
