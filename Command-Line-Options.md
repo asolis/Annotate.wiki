@@ -5,7 +5,7 @@
 
 **Synopsis:**   
 
-       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-o] sequence
+       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-o] [-ox] sequence
 
 **Description:**   
 
@@ -27,7 +27,9 @@ The following options are available:
 
       -t|track={e,d,n}    : enables/disable tracking mode. The 'e'  enable option will propose a new position for each annotation in the next frame using our sKCF algorithm. The 'd' disable option will remove the tracking capabilities and will keep the annotations position from the previous frame. The 'n' new option, will not copy the annotations from previous frame to new frames. This mode is useful when your are trying to annotated a sequence that is not continuous (i.e., a set of images not part of a video).
 
-       -o|output          : filename for  the annotation results
+      -o|output           : filename for  the annotation results
+
+     -ox|output XML       : filename for xml file annotation results
 ```
 
 
@@ -47,7 +49,7 @@ The following options are available:
 
 **Synopsis:**   
 
-       extract [-h|help] [-g] [-o] [-p] [-m] [-s] sequence
+       extract [-h|help] [-g] [-x] [-o] [-p] [-m] [-s] sequence
 
 **Description:**   
 
@@ -60,6 +62,8 @@ The following options are available:
       -h|help             :  displays the command line help
 
       -g                  :  specifies the ground truth file with the annotations 
+
+      -x                  :  specifies the xml ground truth file with the annotations (when using this option, you should not use the -g option anymore)
 
       -o                  :  folder name to store the output annotations (default value: "output")
 
