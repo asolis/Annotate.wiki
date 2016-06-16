@@ -5,7 +5,7 @@
 
 **Synopsis:**   
 
-       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-o] [-ox] sequence
+       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-o] [-f] sequence
 
 **Description:**   
 
@@ -29,7 +29,7 @@ The following options are available:
 
       -o|output           : filename for  the annotation results
 
-     -ox|output XML       : filename for xml file annotation results
+      -f|format={xml,csv}  : output and input format choices are: xml and csv (default xml)
 ```
 
 
