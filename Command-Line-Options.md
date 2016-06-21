@@ -5,7 +5,7 @@
 
 **Synopsis:**   
 
-       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-o] [-f] sequence
+       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-i] [-o] [-f] sequence
 
 **Description:**   
 
@@ -26,6 +26,8 @@ The following options are available:
       -r|ratio=value      : forces the ratio height/width of the annotations while using method p and r.
 
       -t|track={e,d,n}    : enables/disable tracking mode. The 'e'  enable option will propose a new position for each annotation in the next frame using our sKCF algorithm. The 'd' disable option will remove the tracking capabilities and will keep the annotations position from the previous frame. The 'n' new option, will not copy the annotations from previous frame to new frames. This mode is useful when your are trying to annotated a sequence that is not continuous (i.e., a set of images not part of a video).
+
+      -i|import           : import the annotation file (this option is only for image list input)
 
       -o|output           : filename for  the annotation results
 
