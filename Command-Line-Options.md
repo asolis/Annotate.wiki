@@ -29,6 +29,8 @@ The following options are available:
 
       -i|import           : import the annotation file (this option is only for image list input)
 
+      -a|actionType       : import the actionType file (see the 'actionType.txt.example') in the root folder as an example
+
       -o|output           : filename for  the annotation results
 
       -f|format={xml,csv}  : output and input format choices are: xml and csv (default xml)

@@ -2,8 +2,19 @@ The GUI help menu is displayed at the top left corner. Pressing the key 'h' togg
 
 ![Help Menu](https://github.com/asolis/Annotate/wiki/img/help.png)
 
+## GUI Information Overview
 
-### GUI Options Overview
+The following information explains the meaning of keywords shown on top of the help bar.
+
+### <a name="frameNumber"></a>Frame Number
+
+This keyword shows the current frame you are annotating and the total frame of the sequence (video or image list).
+(Remark: if the sequence is live sequence, the total frame number will be 0)
+
+### <a name="annotationNumber"></a>Annotation Number
+This keyword shows the number of annotation box in the current frame.
+
+## GUI Options Overview
 
 The following keyboard keys and mouse actions define an action while using the Annotate tool.
 
@@ -17,7 +28,7 @@ defining a free polygon. If your ratio cannot be defined by the 0.1 increments/d
 
 The aspect radio defines the ratio between height/weight of the annotation. 
 
-When decreasing the ratio, it becomes 0, the ratio constraint is removed. You can see the current selected ratio next to the name of the selected mode. 
+When decreasing the ratio, it becomes 0, the ratio constraint is removed. You can see the currently selected ratio next to the name of the selected mode. 
 
 ### '+' key 
 It's used to increment the aspect ratio by 0.1. Refer to '-' for more details
@@ -28,19 +39,21 @@ Hides and show the help menu
 ### 'n' key
 Advances to the next frame in the sequence. 
 
+### 'l' key
+Open the [GUI action help menu](#actionHelp)
 
 ### 'a' key
 Accepts a new annotation, changing its status from drawing to added (i.e. red color to yellow color with numbering).
 This command is called automatically called in the modes: _axis align rectangle_ and _rotated rectangle_. 
 
-In mode _polygon_, a new annotation needs to be accepted by inputing the key 'a'.
+In mode _polygon_, a new annotation needs to be accepted by inputting the key 'a'.
 
 
 ### 'd' key
-Deletes the current selected annotation. It must be in drawing mode (i.e., red color). 
+Deletes the currently selected annotation. It must be in drawing mode (i.e., red color). 
 
 ### 'b' key
-It removes the last point in the current annotation. It acts as a 'back' button. Once there is no 
+It removes the last point in the current annotation. It acts as a 'back' button. Once there are no 
 more points to remove from the current drawing, it will start deleting previous annotations. 
 
 
@@ -57,4 +70,39 @@ Allows you the select any annotation. You could also drag the annotation for rep
 
 ### 'ESC' key
 Exits the Annotate tool
+
+
+
+
+
+
+![Action Help Menu](https://github.com/asolis/Annotate/wiki/img/help_action.png)
+
+## <a name="actionHelp"></a>GUI Action Information Overivew
+
+The following information explains the meaning of keywords shown on top of the help bar.
+
+### Frame Number
+[link](#frameNumber)
+
+### Annotation Number
+[link](#annotationNumber)
+
+## GUI Action Options Overview
+
+The following keyboard keys and mouse actions define an action while using the Annotate tool.
+
+### Usage
+
+If you want to use the action annotation function, you need to import the `actionType.txt` file first. 
+Check the [Command Line Options](https://github.com/asolis/Annotate/wiki/Command-Line-Options) WIKI 
+page (the 'a' option). 
+
+In the `actionType.txt` file, you can define up to 10 actions for action annotation, each action keyword 
+is separated by a line break. 
+
+### 'Number' key
+
+You can use number key to select the corresponding action. The default number key '0' which is the first line 
+in the `actionType.txt` file.
 
