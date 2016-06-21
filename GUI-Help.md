@@ -71,14 +71,9 @@ Allows you the select any annotation. You could also drag the annotation for rep
 ### 'ESC' key
 Exits the Annotate tool
 
-
-
-
-
+## <a name="actionHelp"></a>GUI Action Information Overivew
 
 ![Action Help Menu](https://github.com/asolis/Annotate/wiki/img/help_action.png)
-
-## <a name="actionHelp"></a>GUI Action Information Overivew
 
 The following information explains the meaning of keywords shown on top of the help bar.
 
