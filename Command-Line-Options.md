@@ -52,7 +52,7 @@ The following options are available:
 
 **Synopsis:**   
 
-       extract [-h|help] [-g] [-x] [-o] [-p] [-m] [-s] sequence
+       extract [-h|help] [-i] [-s] [-o] [-p] [-m] sequence
 
 **Description:**   
 
@@ -64,9 +64,9 @@ The following options are available:
 
       -h|help             :  displays the command line help
 
-      -g                  :  specifies the ground truth file with the annotations 
+      -i                  :  specifies the input ground truth file created with annotate  
 
-      -x                  :  specifies the xml ground truth file with the annotations (when using this option, you should not use the -g option anymore)
+      -s                  :  specifies the xml sequence to use from the input file. 
 
       -o                  :  folder name to store the output annotations (default value: "output")
 
@@ -74,7 +74,6 @@ The following options are available:
 
       -m|masked           : enable this options when you would like to remove the background out of the polygonal annotation. 
 
-       -s                 : start the video sequence in pause mode. Hit 'n' key to go the next frame or 'SPACE' to play/pause the video sequence.
 ```
 
 
