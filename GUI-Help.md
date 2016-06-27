@@ -11,8 +11,6 @@ The following information explains the meaning of keywords shown on top of the h
 This keyword shows the current frame you are annotating and the total frame of the sequence (video or image list).
 (Remark: if the sequence is live sequence, the total frame number will be 0)
 
-### <a name="annotationNumber"></a>Annotation Number
-This keyword shows the number of annotation box in the current frame.
 
 ## GUI Options Overview
 
@@ -36,6 +34,11 @@ It's used to increment the aspect ratio by 0.1. Refer to '-' for more details
 ### 'h' key
 Hides and show the help menu
 
+
+### 'p' key
+Advances to the previous frame in the sequence. 
+
+
 ### 'n' key
 Advances to the next frame in the sequence. 
 
@@ -56,6 +59,10 @@ Deletes the currently selected annotation. It must be in drawing mode (i.e., red
 It removes the last point in the current annotation. It acts as a 'back' button. Once there are no 
 more points to remove from the current drawing, it will start deleting previous annotations. 
 
+### 't' key
+While editing a selected annotation, instead of 'a' accepting the changes, we can force 
+to track the current selection. It accepts the new location but forces the software to predict 
+a new position for it.  
 
 ### 'c' key
 Clear all annotations in the frame. 
@@ -80,8 +87,6 @@ The following information explains the meaning of keywords shown on top of the h
 ### Frame Number
 [link](#frameNumber)
 
-### Annotation Number
-[link](#annotationNumber)
 
 ## GUI Action Options Overview
 
@@ -101,3 +106,6 @@ is separated by a line break.
 You can use number key to select the corresponding action. The default number key '0' which is the first line 
 in the `actionType.txt` file.
 
+### 'Actions'
+Display the list of actions currently in used for the annotation software. 
+These can be modified by using the actionType file  format to supply different values. 
