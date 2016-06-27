@@ -1,15 +1,15 @@
 ###annotate
 **Name:**   
 
-       annotate  -- create ground-truth files with polygon annotations
+       annotate  -- create ground-truth files with polygon annotations.
 
 **Synopsis:**   
 
-       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={e,d,n}] [-i] [-o] [-f] sequence
+       annotate [-h|help] [-m={p,r,a}] [-W] [-H] [-r] [-t={on,off}] [-i] [-o] sequence1 [sequence2 | ...]
 
 **Description:**   
 
-       Annotate is a tool to create ground-truth file annotations for a sequence. A sequence could be a video file or a set of images. The Annotate tool provides next frame prediction of the current selected target using our [sKCF]() tracking solution. 
+       Annotate is a tool to create ground-truth file annotations for video sequences. A sequence could be a video file or a set of images. The Annotate tool provides next frame prediction of the current selected target using our [sKCF]() tracking solution. 
 
 The following options are available:
 ```
@@ -25,15 +25,14 @@ The following options are available:
 
       -r|ratio=value      : forces the ratio height/width of the annotations while using method p and r.
 
-      -t|track={e,d,n}    : enables/disable tracking mode. The 'e'  enable option will propose a new position for each annotation in the next frame using our sKCF algorithm. The 'd' disable option will remove the tracking capabilities and will keep the annotations position from the previous frame. The 'n' new option, will not copy the annotations from previous frame to new frames. This mode is useful when your are trying to annotated a sequence that is not continuous (i.e., a set of images not part of a video).
+      -t|track={on,off}    : enables/disable tracking mode. The 'on' option will propose a new position for each annotation in the next frame using our sKCF algorithm. The 'off' option will remove the tracking capabilities and will keep the annotations position from the previous frame.
 
-      -i|import           : import the annotation file (this option is only for image list input)
+      -i|import           : import the annotation file
 
       -a|actionType       : import the actionType file (see the 'actionType.txt.example') in the root folder as an example
 
       -o|output           : filename for  the annotation results
 
-      -f|format={xml,csv}  : output and input format choices are: xml and csv (default xml)
 ```
 
 
