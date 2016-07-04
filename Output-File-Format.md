@@ -3,9 +3,13 @@
 				
 				<?xml version="1.0" encoding="UTF-8"?>
 				<!-- Video sequence -->
-				<sequence frameCount="Fc" id="Cam">
+                                <actions>
+                                    <action>A</action>
+                                    ...
+                                </actions>
+				<sequence frameCount="Fc" id="Cam" width="W" height="H" type="T">
 					<!-- Frame -->
-					<frame id="Fid" targetCount="N">
+					<frame id="Fid" targetCount="N" filename="Fname">
 						<target id="Tid" action="S">
 							<location>x1,y1,x2,y2,...,xM,yM</location>
 						</target>
@@ -17,24 +21,34 @@
 				
 				<!-- Matching of target in the video sequence -->
 				<matching>
-					<match target1="Tid" target2="Tid">
+					<match fromSeq="mFS" fromID="mFID" toSeq="mTS" toID="mTOID">
 				...
 				</matching>
 				
 ### Definitions
 | Variable        | Type      | Definition                                      |
 | :-------------: |:---------:| :-----------------------------------------------|
+| **A**           | *string*  | Name of an action to be used in the sequences   |
+| **W**           | *integer* | Width of the frames in the sequence             |
+| **H**           | *integer* | Height of the frames in the sequence            |
+| **T**           | *string*  | Type of sequence, e.g., "folder"                |
 | **N**           | *integer* | Number of people detected in a particular frame |
 | **Fc**          | *integer* | Number of frames                                |
 | **targetCount** | *integer* | Number of targets detected in the frame         |
-| **Cam**         | *string*  | Camera label                                    |
-| **Fid**         | *string*  | Frame identifier, i.e., the frame's file number |
-| **S**           | *string*  | Target state identifier                         |
+| **Cam**         | *integer* | Camera index identifier, zero-based index       |
+| **Fid**         | *integer* | Frame index identifier, zero-based index        |
+| **S**           | *string*  | Target state identifier from the action section |
+| **Fname**       | *string*  | Filename of the frame, **T** must be  "folder"  |
 | **Tid**         | *string*  | Target identifier                               |
+| **mFS**         | *integer* | Sequence identified number **Cam** value (from) |
+| **mTS**         | *integer* | Sequence identified number **Cam** value (to)   |
+| **mFID**        | *integer* | Target id number (from)                         |
+| **mTID**        | *integer* | Target id number (to)                           |
 | **xi,yi** |*float* | Coordinates (x,y) of the of the polygonal vertex number **i**|
 
 1. There are six states a target can be: *Lining Up*, *Ordering*, *Paying*, *Waiting*, *Picking Up*, *Leaving*.
-2. Target identifier is unique in all the sequence and it is created by the concatenation of: `<frame's time stamp><camera identifier><target identifier>`
+2. Target identifier is unique in all the sequence.
+3. A match record can link two unique target's id from the same or different sequences. 
 
 ### Note about the states to be annotated
 The states symbolized by variable *S* represents the following actions to be annotated by the user:
