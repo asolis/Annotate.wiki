@@ -1,30 +1,41 @@
 
 ## XML Format 
+
+
+```
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Root Element -->
+<annotate>
+
+    <!-- Set of Actions -->
+    <actions>
+        <action>A1</action>
+         ...
+    </actions>
+    
+    <!-- Video sequence -->
+    <sequence frameCount="Fc" id="Cam" width="W" height="H" type="T">
+        <!-- Frame -->
+        <frame id="Fid" targetCount="N" filename="Fname">
+            <target id="Tid" action="S">
+                <location>x1,y1,x2,y2,...,xM,yM</location>
+            </target>
+			...
+        </frame>
+		...
+    </sequence>
+	...
 				
-				<?xml version="1.0" encoding="UTF-8"?>
-				<!-- Video sequence -->
-                                <actions>
-                                    <action>A1</action>
-                                    ...
-                                </actions>
-				<sequence frameCount="Fc" id="Cam" width="W" height="H" type="T">
-					<!-- Frame -->
-					<frame id="Fid" targetCount="N" filename="Fname">
-						<target id="Tid" action="S">
-							<location>x1,y1,x2,y2,...,xM,yM</location>
-						</target>
+    <!-- Matching of target in the video sequence -->
+    <matching>
+        <match fromSeq="mFS" fromID="mFID" toSeq="mTS" toID="mTOID">
 				...
-					</frame>
-				...
-				</sequence>
-				...
-				
-				<!-- Matching of target in the video sequence -->
-				<matching>
-					<match fromSeq="mFS" fromID="mFID" toSeq="mTS" toID="mTOID">
-				...
-				</matching>
-				
+    </matching>
+</annotate>
+```
+
+	
 ### Definitions
 | Variable        | Type      | Definition                                      |
 | :-------------: |:---------:| :-----------------------------------------------|
@@ -74,49 +85,55 @@ The states symbolized by variable *S* represents the following actions to be ann
 ![Annotation states](https://github.com/VIVAlab/FFserviceTimer/wiki/annotation_states.png/)
 
 ### Example:
-               <?xml version="1.0" encoding="utf-8"?>
-               <actions>
-               	<action>lineUp</action>
-               	<action>order</action>
-               	<action>pay</action>
-               	<action>pickUp</action>
-               	<action>leave</action>
-               </actions>
-               <sequence frameCount="3" id="0" width="640" height="360" type="folder">
-               	<frame id="0" targetCount="1" filename="00000001.jpg">
-               		<target id="0" action="null">
-               			<location>336,156,365,156,365,218,336,218</location>
-	               	</target>
-	        </frame>
-	        <frame id="1" targetCount="1" filename="00000002.jpg">
-               		<target id="0" action="null">
-	               		<location>336,156,365,156,365,218,336,218</location>
-	               	</target>
-	        # </frame>
-	<frame id="2" targetCount="1" filename="00000003.jpg">
-		<target id="0" action="null">
-			<location>336,156,365,156,365,218,336,218</location>
-		</target>
-	</frame>
-      </sequence>
-      <sequence frameCount="3" id="1" width="1080" height="720" type="folder">
-               	<frame id="0" targetCount="1" filename="00000001.jpg">
-	               	<target id="0" action="null">
-			<location>336,156,365,156,365,218,336,218</location>
-                        </target>
-	        </frame>
-	        <frame id="1" targetCount="1" filename="00000002.jpg">
-		      <target id="0" action="null">
-			<location>336,156,365,156,365,218,336,218</location>
-		       </target>
-	        </frame>
-	        <frame id="2" targetCount="1" filename="00000003.jpg">
-		    <target id="0" action="null">
-			<location>336,156,365,156,365,218,336,218</location>
-		    </target>
-	        </frame>
-          </sequence>
-          <matching>
-        	<match fromSeq="0" fromID="0" toSeq="0" toID="2"/>
-	        <match fromSeq="1" fromID="3" toSeq="1" toID="1"/>
-          </matching>
+
+
+
+```
+<annotate>
+    <actions>
+        <action>lineUp</action>
+        <action>order</action>
+        <action>pay</action>
+        <action>pickUp</action>
+        <action>leave</action>
+    </actions>
+    <sequence frameCount="3" id="0" width="640" height="360" type="folder">
+        <frame id="0" targetCount="1" filename="00000001.jpg">
+            <target id="0" action="null">
+                <location>336,156,365,156,365,218,336,218</location>
+            </target>
+        </frame>
+        <frame id="1" targetCount="1" filename="00000002.jpg">
+            <target id="0" action="null">
+                <location>336,156,365,156,365,218,336,218</location>
+            </target>
+        </frame>
+        <frame id="2" targetCount="1" filename="00000003.jpg">
+            <target id="0" action="null">
+                <location>336,156,365,156,365,218,336,218</location>
+            </target>
+        </frame>
+    </sequence>
+    <sequence frameCount="3" id="1" width="1080" height="720" type="folder">
+        <frame id="0" targetCount="1" filename="00000001.jpg">
+            <target id="0" action="null">
+                <location>336,156,365,156,365,218,336,218</location>
+            </target>
+        </frame>
+        <frame id="1" targetCount="1" filename="00000002.jpg">
+            <target id="0" action="null">
+                <location>336,156,365,156,365,218,336,218</location>
+            </target>
+        </frame>
+        <frame id="2" targetCount="1" filename="00000003.jpg">
+            <target id="0" action="null">
+                <location>336,156,365,156,365,218,336,218</location>
+            </target>
+        </frame>
+    </sequence>
+    <matching>
+        <match fromSeq="0" fromID="0" toSeq="0" toID="2"/>
+        <match fromSeq="1" fromID="3" toSeq="1" toID="1"/>
+    </matching>
+    <annotate>
+```
