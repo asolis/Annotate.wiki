@@ -4,7 +4,7 @@
 				<?xml version="1.0" encoding="UTF-8"?>
 				<!-- Video sequence -->
                                 <actions>
-                                    <action>A</action>
+                                    <action>A1</action>
                                     ...
                                 </actions>
 				<sequence frameCount="Fc" id="Cam" width="W" height="H" type="T">
@@ -28,7 +28,7 @@
 ### Definitions
 | Variable        | Type      | Definition                                      |
 | :-------------: |:---------:| :-----------------------------------------------|
-| **A**           | *string*  | Name of an action to be used in the sequences   |
+| **A1**          | *string*  | Name of an action to be used in sequences       |
 | **W**           | *integer* | Width of the frames in the sequence             |
 | **H**           | *integer* | Height of the frames in the sequence            |
 | **T**           | *string*  | Type of sequence, e.g., "folder"                |
@@ -46,11 +46,12 @@
 | **mTID**        | *integer* | Target id number (to)                           |
 | **xi,yi** |*float* | Coordinates (x,y) of the of the polygonal vertex number **i**|
 
-1. There are six states a target can be: *Lining Up*, *Ordering*, *Paying*, *Waiting*, *Picking Up*, *Leaving*.
-2. Target identifier is unique in all the sequence.
-3. A match record can link two unique target's id from the same or different sequences. 
+1. The list of actions describe the possible values of target's action. S = \{A1, A2, A3, ... , AN\}
+2. State values are in camelBack format.
+3. Target identifier is unique in all the sequence.
+4. A match record can link two unique target's id from the same or different sequences. 
 
-### Note about the states to be annotated
+### Note about the states to be annotated (Example of Action states)
 The states symbolized by variable *S* represents the following actions to be annotated by the user:
 
 1. **Line Up**: A client (target) enters into this state the first time appears in the cashier's camera; it leaves this state when the same target moves to the cashier's area to place an order.
@@ -73,50 +74,49 @@ The states symbolized by variable *S* represents the following actions to be ann
 ![Annotation states](https://github.com/VIVAlab/FFserviceTimer/wiki/annotation_states.png/)
 
 ### Example:
-				<?xml version="1.0" encoding="UTF-8"?>
-				<!-- Video sequence -->
-				<sequence frameCount="2" id="0">
-					<!-- Frame -->
-					<frame id="1448560259342000000" targetCount="2">
-						<target id="1448560259342000000" action="wainting">
-							<targetArea>205.0,164.0,345.0,164.0,345.0,350.0,205.0,350.0</targetArea>
-						</target>
-						<target id="1448560259342000001" action="ordered">
-							<targetArea>42.0,191.0,166.0,191.0,166.0,323.0,42.0,323.0</targetArea>
-						</target>
-					</frame>
-					<frame id="1448560259865000000" targetCount="1">
-						<target id="1448560259865000000" action="waiting">
-							<targetArea>215.0,154.0,325.0,164.0,325.0,350.0,225.0,345.0</targetArea>
-						</target>
-					</frame>
-				</sequence>
-
-				<sequence frameCount="2" id="1">
-					<!-- Frame -->
-					<frame id="1448560259342001000" targetCount="1">
-						<target id="1448560259342001001" action="ordered">
-							<targetArea>42.0,191.0,166.0,191.0,166.0,323.0,42.0,323.0</targetArea>
-						</target>
-					</frame>
-					<frame id="1448560259865001000" targetCount="3">
-						<target id="1448560259865001000" action="served">
-							<targetArea>215.0,154.0,325.0,164.0,325.0,350.0,225.0,345.0</targetArea>
-						</target>
-						<target id="1448560259342001001" action="ordered">
-							<targetArea>42.0,191.0,166.0,191.0,166.0,323.0,42.0,323.0</targetArea>
-						</target>
-						<target id="1448560259342001001" action="ordered">
-							<targetArea>143.0,91.0,66.0,101.0,162.0,345.0,142.0,328.0</targetArea>
-						</target>
-					</frame>
-				</sequence>
-				
-				<!-- Matching of target in the video sequence -->
-				<matching>
-					<match target1="1448560259342000000" target2="1448560259865000000">
-					<match target1="1448560259342000000" target2="1448560259342000001">
-					<match target1="1448560259865000000" target2="1448560259342001001">
-				</matching>
-### Note:
-The first entry of the XML block defined as *matching* illustrates the target’s matching in different frames of the same camera. In this example, the client with target id "1448560259342000000", which appears as the target "000" in the frame sequence with time stamp "1448560259342" from the camera "000", is matched with the client with target id "1448560259865000000", which is labeled "000" in the frame with time stamp "1448560259865" originated in the same camera. 
+               <?xml version="1.0" encoding="utf-8"?>
+               <actions>
+               	<action>lineUp</action>
+               	<action>order</action>
+               	<action>pay</action>
+               	<action>pickUp</action>
+               	<action>leave</action>
+               </actions>
+               <sequence frameCount="3" id="0" width="640" height="360" type="folder">
+               	<frame id="0" targetCount="1" filename="00000001.jpg">
+               		<target id="0" action="null">
+               			<location>336,156,365,156,365,218,336,218</location>
+	               	</target>
+	        </frame>
+	        <frame id="1" targetCount="1" filename="00000002.jpg">
+               		<target id="0" action="null">
+	               		<location>336,156,365,156,365,218,336,218</location>
+	               	</target>
+	        # </frame>
+	<frame id="2" targetCount="1" filename="00000003.jpg">
+		<target id="0" action="null">
+			<location>336,156,365,156,365,218,336,218</location>
+		</target>
+	</frame>
+      </sequence>
+      <sequence frameCount="3" id="1" width="1080" height="720" type="folder">
+               	<frame id="0" targetCount="1" filename="00000001.jpg">
+	               	<target id="0" action="null">
+			<location>336,156,365,156,365,218,336,218</location>
+                        </target>
+	        </frame>
+	        <frame id="1" targetCount="1" filename="00000002.jpg">
+		      <target id="0" action="null">
+			<location>336,156,365,156,365,218,336,218</location>
+		       </target>
+	        </frame>
+	        <frame id="2" targetCount="1" filename="00000003.jpg">
+		    <target id="0" action="null">
+			<location>336,156,365,156,365,218,336,218</location>
+		    </target>
+	        </frame>
+          </sequence>
+          <matching>
+        	<match fromSeq="0" fromID="0" toSeq="0" toID="2"/>
+	        <match fromSeq="1" fromID="3" toSeq="1" toID="1"/>
+          </matching>
